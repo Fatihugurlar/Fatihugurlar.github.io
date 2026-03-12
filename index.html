@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatih Ugurlar | Portfolio & Bewerbung | Fachinformatiker Anwendungsentwicklung</title>
+  <meta name="description" content="Persönliche Portfolio- und Bewerbungsseite von Fatih Ugurlar als angehender Fachinformatiker für Anwendungsentwicklung." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #f5f7ff;
+      --muted: #b8c0e0;
+      --primary: #6ea8fe;
+      --secondary: #8b5cf6;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1280px;
+      --nav-bg: rgba(11, 16, 32, 0.72);
+      --hero-grad-1: rgba(110,168,254,0.20);
+      --hero-grad-2: rgba(139,92,246,0.20);
+      --mock-bg: rgba(10, 14, 26, 0.7);
+    }
+
+    body.light {
+      --bg: #f4f7ff;
+      --bg-soft: #ffffff;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #111827;
+      --muted: #4b5563;
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --border: rgba(17,24,39,0.10);
+      --shadow: 0 20px 40px rgba(31, 41, 55, 0.10);
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --hero-grad-1: rgba(37,99,235,0.12);
+      --hero-grad-2: rgba(124,58,237,0.12);
+      --mock-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, var(--hero-grad-1), transparent 30%),
+        radial-gradient(circle at top right, var(--hero-grad-2), transparent 25%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .justify {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.24);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      box-shadow: var(--shadow);
+      color: white;
+    }
+
+    .hero {
+      padding: 88px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(110,168,254,0.12);
+      border: 1px solid rgba(110,168,254,0.24);
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 auto 18px;
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      line-height: 1.18;
+      max-width: 34ch;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 74ch;
+      margin: 0 auto 28px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -10%;
+      width: 220px;
+      height: 220px;
+      background: rgba(110,168,254,0.18);
+      filter: blur(50px);
+      border-radius: 50%;
+    }
+
+    .mockup {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .mock-box {
+      background: var(--mock-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mock-box p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 40px 0 80px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin: 0 0 12px;
+      max-width: 34ch;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 72ch;
+      margin-bottom: 28px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .cta {
+      margin-top: 36px;
+      padding: 34px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(110,168,254,0.18), rgba(139,92,246,0.18));
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .justify,
+      .card p,
+      .hero-text,
+      .section-title {
+        text-align: left;
+      }
+
+      h1 {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .hero-actions,
+      .hero-stats {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Fatih Ugurlar</a>
+
+      <nav class="nav-links">
+        <a href="#skills">Stärken</a>
+        <a href="#projects">Werdegang</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn" id="themeToggle" type="button">☀️ Lightmode</button>
+        <a class="btn" href="https://github.com/deinprofil" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Persönliches Portfolio · Bewerbung · Anwendungsentwicklung</span>
+
+          <h1>
+            Ich bringe Verantwortung, Praxiserfahrung und klare Motivation<br>
+            für meinen Weg in die Anwendungsentwicklung mit.
+          </h1>
+
+          <p class="hero-text">
+            Ich bin Fatih Ugurlar und entwickle mich gezielt in Richtung Anwendungsentwicklung.
+            Neben meinem kaufmännischen Hintergrund bringe ich viel Vertriebserfahrung, fünf Jahre Berufserfahrung als Lokführer bei der Deutschen Bahn sowie praktische Einsätze als Servicetechniker im handwerklichen Außendienst mit.
+            Diese Stationen haben mich geprägt: strukturiertes Arbeiten, Verantwortungsbewusstsein, technisches Verständnis, Zuverlässigkeit und ein lösungsorientierter Umgang mit Menschen und Herausforderungen.
+            Heute nutze ich genau diese Stärken, um mir Schritt für Schritt eine nachhaltige Laufbahn in der Softwareentwicklung aufzubauen.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Kontakt aufnehmen</a>
+            <a class="btn" href="#projects">Mehr erfahren</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Kaufmännisch</strong>
+              <span>Vertrieb, Kundenverständnis, Struktur</span>
+            </div>
+            <div class="stat">
+              <strong>Technisch</strong>
+              <span>Praxisnähe, Außendienst, Lösungsorientierung</span>
+            </div>
+            <div class="stat">
+              <strong>Verlässlich</strong>
+              <span>5 Jahre Deutsche Bahn mit hoher Verantwortung</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="mockup">
+            <div class="mock-box">
+              <strong>Was mich auszeichnet</strong>
+              <p class="justify">
+                Ich verbinde kaufmännisches Denken, Vertriebserfahrung und technische Praxiserfahrung mit echter Lernbereitschaft und einem klaren Ziel im IT-Bereich.
+              </p>
+            </div>
+
+            <div class="mock-box">
+              <strong>Berufliche Erfahrung</strong>
+              <p class="justify">
+                Fünf Jahre bei der Deutschen Bahn als Lokführer haben meine Zuverlässigkeit, Konzentration und mein Verantwortungsbewusstsein auf ein hohes Niveau gebracht. Im Außendienst als Servicetechniker kamen technische Praxis, Kundenkontakt und eigenständiges Arbeiten hinzu.
+              </p>
+            </div>
+
+            <div class="mock-box">
+              <strong>Mein Weg in die IT</strong>
+              <p class="justify">
+                Ich bringe keine künstliche Theorie-Biografie mit, sondern echte Berufserfahrung aus mehreren Bereichen. Genau das macht meinen Einstieg in die Anwendungsentwicklung belastbar, praxisnah und ernst gemeint.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Stärken, die ich in die IT mitbringe</h2>
+        <p class="section-lead justify">
+          Mein Profil verbindet technische Offenheit, berufliche Reife und echte Praxiserfahrung aus unterschiedlichen Bereichen.
+        </p>
+
+        <div class="features">
+          <article class="card">
+            <h3>Technisches und praktisches Verständnis</h3>
+            <p>
+              Durch meine Erfahrung als Servicetechniker im handwerklichen Außendienst bringe ich technisches Verständnis, eigenständiges Arbeiten und einen lösungsorientierten Blick auf praktische Probleme mit.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Verantwortung und Disziplin</h3>
+            <p>
+              Fünf Jahre als Lokführer bei der Deutschen Bahn haben mich gelehrt, auch unter Verantwortung, Zeitdruck und klaren Abläufen präzise, zuverlässig und konzentriert zu arbeiten.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Kaufmännische und kommunikative Stärke</h3>
+            <p>
+              Mein kaufmännischer Hintergrund und meine Vertriebserfahrung helfen mir dabei, strukturiert zu denken, kundenorientiert zu handeln und technische Themen auch aus geschäftlicher Sicht zu verstehen.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Mein Weg in die Anwendungsentwicklung</h2>
+        <p class="section-lead justify">
+          Ich baue meinen Einstieg in die IT nicht oberflächlich auf, sondern gezielt und mit langfristiger Motivation. Mein Ziel ist es, technisches Wissen mit echter praktischer Umsetzung zu verbinden.
+        </p>
+
+        <div class="features">
+          <article class="card">
+            <h3>Beruflicher Wechsel mit Substanz</h3>
+            <p>
+              Mein Wechsel in die Anwendungsentwicklung ist eine bewusste Entscheidung. Ich bringe bereits belastbare Erfahrung aus kaufmännischen, technischen und verantwortungsvollen Berufsfeldern mit.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Technischer Lernweg</h3>
+            <p>
+              Ich arbeite mich Schritt für Schritt in Programmierlogik, Webtechnologien und den strukturierten Aufbau von Anwendungen ein und setze neue Inhalte direkt praktisch um.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>GitHub und Projekte</h3>
+            <p>
+              Über GitHub und eigene Lernprojekte möchte ich meinen Fortschritt sichtbar machen, praktische Erfahrung aufbauen und meine Entwicklung nachvollziehbar dokumentieren.
+            </p>
+          </article>
+        </div>
+
+        <div class="cta" id="contact">
+          <h2 style="margin: 0 0 12px;">Interesse an einem Gespräch?</h2>
+          <p class="justify" style="max-width: 760px; margin: 0 auto 18px; color: var(--muted);">
+            Ich freue mich über die Möglichkeit, meine Motivation, meinen beruflichen Hintergrund und meinen Weg in die Anwendungsentwicklung persönlich vorzustellen.
+          </p>
+
+          <div class="hero-actions" style="justify-content:center; margin-top:18px; margin-bottom:0;">
+            <a class="btn btn-primary" href="mailto:deinname@example.com">E-Mail senden</a>
+            <a class="btn" href="https://github.com/deinprofil" target="_blank" rel="noopener">GitHub-Profil ansehen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Fatih Ugurlar · Persönliches Portfolio & Bewerbung als angehender Fachinformatiker für Anwendungsentwicklung
+    </div>
+  </footer>
+
+  <script>
+    const toggleButton = document.getElementById("themeToggle");
+    const body = document.body;
+
+    function updateThemeButton() {
+      const isLight = body.classList.contains("light");
+      toggleButton.textContent = isLight ? "🌙 Darkmode" : "☀️ Lightmode";
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      body.classList.add("light");
+    }
+
+    updateThemeButton();
+
+    toggleButton.addEventListener("click", () => {
+      body.classList.toggle("light");
+      const isLight = body.classList.contains("light");
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+      updateThemeButton();
+    });
+  </script>
+</body>
+</html>
